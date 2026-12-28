@@ -43,7 +43,7 @@ const features = [
   {
     icon: BsPeople,
     title: "Lead kwalificatie",
-    desc: `De chatbot stelt slimme vragen en filtert serieuze klanten van vrijblijvende vragen.`,
+    desc: `De chatbot stelt slimme vragen en filtert serieuze klanten van vrijblijvende vragen. Bij een offerteaanvraag kun je bijvoorbeeld naar de geschatte dakoppervlakte vragen: kleiner dan 20 m², 20 tot 50 m², 50 tot 100 m², groter dan 100 m² of ‘Ik weet het niet’.`,
   },
   {
     icon: BsCalendar3,
