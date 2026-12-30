@@ -1,0 +1,18 @@
+{
+  "dakdekker-keurmerk-welke-levert-klussen-op": {
+    "cover": "left",
+    "position": "wide",
+    "quote": "wide",
+    "related": "after",
+    "summary": "first",
+    "table": "inline"
+  },
+  "personal-branding-dakdekker-lokaal-merk": {
+    "cover": "right",
+    "position": "wide",
+    "quote": "wide",
+    "related": "after",
+    "summary": "first",
+    "table": "wide"
+  }
+}
