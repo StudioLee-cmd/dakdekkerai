@@ -3,7 +3,6 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { articleLayout } from '@/utils/articleLayout';
 import '@/utils/articleLayout.css';
 import AiLabel, { aiLabelId } from '@/components/AiLabel';
 
@@ -35,10 +34,122 @@ interface BlogGridProps {
     clusters: ClusterInfo[];
 }
 
+const cardHovers: Record<string, string> = {
+    "/images/blog/administratie-dakdekker-uren-besparen.jpg": "/images/blog/administratie-dakdekker-uren-besparen-2.jpg",
+    "/images/blog/afspraak-herinneringen-dakdekker-planning.jpg": "/images/blog/afspraak-herinneringen-dakdekker-planning-2.jpg",
+    "/images/blog/afspraakherinnering-dakdekker-whatsapp-sms-email.jpg": "/images/blog/afspraakherinnering-dakdekker-whatsapp-sms-email-2.jpg",
+    "/images/blog/ai-offerte-werk-dakdekker-chatgpt-claude-gemini-vergelijking-tools-uitleg.jpg": "/images/blog/ai-offerte-werk-dakdekker-chatgpt-claude-gemini-vergelijking-tools-uitleg-2.jpg",
+    "/images/blog/ai-routing-spoed-standaard-dakdekker.jpg": "/images/blog/ai-routing-spoed-standaard-dakdekker-2.jpg",
+    "/images/blog/ai-telefonist-dakdekker-welke-gesprekken.jpg": "/images/blog/ai-telefonist-dakdekker-welke-gesprekken-2.jpg",
+    "/images/blog/ai-telefonist-prijsvraag-per-m2-dakdekker.jpg": "/images/blog/ai-telefonist-prijsvraag-per-m2-dakdekker-2.jpg",
+    "/images/blog/ai-telefoniste-voor-dakdekkers.jpg": "/images/blog/ai-telefoniste-voor-dakdekkers-2.jpg",
+    "/images/blog/ai-telefoniste-voor-dakdekkers.png": "/images/blog/ai-telefoniste-voor-dakdekkers-2.jpg",
+    "/images/blog/asbestdak-verwijderen-dakdekker-specialisme.jpg": "/images/blog/asbestdak-verwijderen-dakdekker-specialisme-2.jpg",
+    "/images/blog/bedrijfssoftware-migreren-dakdekker.jpg": "/images/blog/bedrijfssoftware-migreren-dakdekker-2.jpg",
+    "/images/blog/bestelbus-branding-dakdekkers-lokale-herkenbaarheid.jpg": "/images/blog/bestelbus-branding-dakdekkers-lokale-herkenbaarheid-2.jpg",
+    "/images/blog/betaalde-dakinspectie-dakdekker-kosten.jpg": "/images/blog/betaalde-dakinspectie-dakdekker-kosten-2.jpg",
+    "/images/blog/boeidelen-vervangen-omzet-dakdekker.jpg": "/images/blog/boeidelen-vervangen-omzet-dakdekker-2.jpg",
+    "/images/blog/chatbot-dakinspectie-afspraak-online-inplannen.jpg": "/images/blog/chatbot-dakinspectie-afspraak-online-inplannen-2.jpg",
+    "/images/blog/chatbot-functies-dakdekker.jpg": "/images/blog/chatbot-functies-dakdekker-2.jpg",
+    "/images/blog/chatbot-of-faq-pagina-dakdekker-spoed.jpg": "/images/blog/chatbot-of-faq-pagina-dakdekker-spoed-2.jpg",
+    "/images/blog/chatbot-trainen-dakdekker-data-4-manieren.jpg": "/images/blog/chatbot-trainen-dakdekker-data-4-manieren-2.jpg",
+    "/images/blog/concurrenten-benchmarken-dakdekker-6-datapunten.jpg": "/images/blog/concurrenten-benchmarken-dakdekker-6-datapunten-2.jpg",
+    "/images/blog/concurrentieanalyse-dakdekker-meer-opdrachten.jpg": "/images/blog/concurrentieanalyse-dakdekker-meer-opdrachten-2.jpg",
+    "/images/blog/concurreren-met-dakdekker-die-zwart-werkt.jpg": "/images/blog/concurreren-met-dakdekker-die-zwart-werkt-2.jpg",
+    "/images/blog/crm-dakdekker-klantgegevens-herhaalopdrachten.jpg": "/images/blog/crm-dakdekker-klantgegevens-herhaalopdrachten-2.jpg",
+    "/images/blog/crm-implementatie-dakdekker-5-dagen.jpg": "/images/blog/crm-implementatie-dakdekker-5-dagen-2.jpg",
+    "/images/blog/cross-sell-mailflow-dakdekker.jpg": "/images/blog/cross-sell-mailflow-dakdekker-2.jpg",
+    "/images/blog/dakdekker-afspraakbevestiging-automatiseren.jpg": "/images/blog/dakdekker-afspraakbevestiging-automatiseren-2.jpg",
+    "/images/blog/dakdekker-google-maps-ranking-factoren.jpg": "/images/blog/dakdekker-google-maps-ranking-factoren-2.jpg",
+    "/images/blog/dakdekker-keurmerk-welke-levert-klussen-op.jpg": "/images/blog/dakdekker-keurmerk-welke-levert-klussen-op-2.jpg",
+    "/images/blog/dakdekker-klant-terugbellen-6-maanden.jpg": "/images/blog/dakdekker-klant-terugbellen-6-maanden-2.jpg",
+    "/images/blog/dakdekker-leads-kopen-of-zelf-genereren.jpg": "/images/blog/dakdekker-leads-kopen-of-zelf-genereren-2.jpg",
+    "/images/blog/dakdekker-marketingbudget-kosten-per-opdracht.jpg": "/images/blog/dakdekker-marketingbudget-kosten-per-opdracht-2.jpg",
+    "/images/blog/dakdekker-online-leads-genereren.jpg": "/images/blog/dakdekker-online-leads-genereren-2.jpg",
+    "/images/blog/dakdekker-spoedklussen-opvangen-zonder-24-7-zelf.jpg": "/images/blog/dakdekker-spoedklussen-opvangen-zonder-24-7-zelf-2.jpg",
+    "/images/blog/dakdekker-vindbaar-chatgpt-ai-zoekmachines.jpg": "/images/blog/dakdekker-vindbaar-chatgpt-ai-zoekmachines-2.jpg",
+    "/images/blog/dakdekker-website-diy-bureau-of-ai.jpg": "/images/blog/dakdekker-website-diy-bureau-of-ai-2.jpg",
+    "/images/blog/dakdekkers-werven-via-social-media.jpg": "/images/blog/dakdekkers-werven-via-social-media-2.jpg",
+    "/images/blog/dakdekkersbedrijf-automatiseren.jpg": "/images/blog/dakdekkersbedrijf-automatiseren-2.jpg",
+    "/images/blog/dakdekkersbedrijf-starten-gevonden-worden-vanaf-dag-1.jpg": "/images/blog/dakdekkersbedrijf-starten-gevonden-worden-vanaf-dag-1-2.jpg",
+    "/images/blog/dakdekkerswebsite-offerte-machine.jpg": "/images/blog/dakdekkerswebsite-offerte-machine-2.jpg",
+    "/images/blog/dakinspectie-zoekcluster-dakdekker-paginas.jpg": "/images/blog/dakinspectie-zoekcluster-dakdekker-paginas-2.jpg",
+    "/images/blog/dakraam-plaatsen-dakdekker-specialisme-marges.jpg": "/images/blog/dakraam-plaatsen-dakdekker-specialisme-marges-2.jpg",
+    "/images/blog/drone-dakdekkers-vakmensen.jpg": "/images/blog/drone-dakdekkers-vakmensen-2.jpg",
+    "/images/blog/email-marketing-dakdekker-inspectie.jpg": "/images/blog/email-marketing-dakdekker-inspectie-2.jpg",
+    "/images/blog/email-marketing-dakdekker-inspectie.png": "/images/blog/email-marketing-dakdekker-inspectie-2.jpg",
+    "/images/blog/erkende-dakdekker-vertrouwen-keurmerken-bouwen.jpg": "/images/blog/erkende-dakdekker-vertrouwen-keurmerken-bouwen-2.jpg",
+    "/images/blog/facebook-ads-dakdekker-klein-budget-kleine-regio.jpg": "/images/blog/facebook-ads-dakdekker-klein-budget-kleine-regio-2.jpg",
+    "/images/blog/foto-portfolio-dakdekker-privacy-zichtbaarheid-2026.jpg": "/images/blog/foto-portfolio-dakdekker-privacy-zichtbaarheid-2026-2.jpg",
+    "/images/blog/garantie-tracker-dakdekker-zonder-excel.jpg": "/images/blog/garantie-tracker-dakdekker-zonder-excel-2.jpg",
+    "/images/blog/gemiste-oproepen-dakdekker-opdrachten.jpg": "/images/blog/gemiste-oproepen-dakdekker-opdrachten-2.jpg",
+    "/images/blog/google-bedrijfsprofiel-posts-dakdekker-weekplanning.jpg": "/images/blog/google-bedrijfsprofiel-posts-dakdekker-weekplanning-2.jpg",
+    "/images/blog/google-bedrijfsprofiel-qa-dakdekker-vragen-klanten.jpg": "/images/blog/google-bedrijfsprofiel-qa-dakdekker-vragen-klanten-2.jpg",
+    "/images/blog/google-bedrijfsprofiel-services-dakdekker.jpg": "/images/blog/google-bedrijfsprofiel-services-dakdekker-2.jpg",
+    "/images/blog/google-mijn-bedrijf-dakdekker-profiel.jpg": "/images/blog/google-mijn-bedrijf-dakdekker-profiel-2.jpg",
+    "/images/blog/google-profiel-fotos-dakdekker.jpg": "/images/blog/google-profiel-fotos-dakdekker-2.jpg",
+    "/images/blog/instagram-contentkalender-dakdekkers.jpg": "/images/blog/instagram-contentkalender-dakdekkers-2.jpg",
+    "/images/blog/instagram-reels-dakdekkers-formats.jpg": "/images/blog/instagram-reels-dakdekkers-formats-2.jpg",
+    "/images/blog/klant-onderweg-bericht-automatiseren-dakdekker.jpg": "/images/blog/klant-onderweg-bericht-automatiseren-dakdekker-2.jpg",
+    "/images/blog/klantflow-dakdekker-aanvraag-tot-review.jpg": "/images/blog/klantflow-dakdekker-aanvraag-tot-review-2.jpg",
+    "/images/blog/klantgoedkeuring-voor-na-fotos-dakdekker.jpg": "/images/blog/klantgoedkeuring-voor-na-fotos-dakdekker-2.jpg",
+    "/images/blog/klusfotos-van-het-dak-social-media-dakdekker.jpg": "/images/blog/klusfotos-van-het-dak-social-media-dakdekker-2.jpg",
+    "/images/blog/lead-opvolging-dakdekker-geen-klus-missen.jpg": "/images/blog/lead-opvolging-dakdekker-geen-klus-missen-2.jpg",
+    "/images/blog/linkedin-dakdekker-zakelijk-vve-vastgoed.jpg": "/images/blog/linkedin-dakdekker-zakelijk-vve-vastgoed-2.jpg",
+    "/images/blog/live-chat-of-ai-chatbot-dakdekker-website.jpg": "/images/blog/live-chat-of-ai-chatbot-dakdekker-website-2.jpg",
+    "/images/blog/lokale-seo-dakdekker-meer-klussen.jpg": "/images/blog/lokale-seo-dakdekker-meer-klussen-2.jpg",
+    "/images/blog/lokale-vindbaarheid-dakdekker-google.jpg": "/images/blog/lokale-vindbaarheid-dakdekker-google-2.jpg",
+    "/images/blog/meertalige-ai-telefonist-dakdekker.jpg": "/images/blog/meertalige-ai-telefonist-dakdekker-2.jpg",
+    "/images/blog/negatieve-reviews-dakdekker-omgaan.jpg": "/images/blog/negatieve-reviews-dakdekker-omgaan-2.jpg",
+    "/images/blog/no-show-kosten-dakdekker-gemiste-afspraak.jpg": "/images/blog/no-show-kosten-dakdekker-gemiste-afspraak-2.jpg",
+    "/images/blog/no-shows-dakdekker-voorkomen.jpg": "/images/blog/no-shows-dakdekker-voorkomen-2.jpg",
+    "/images/blog/no-shows-voorkomen-dakdekker.jpg": "/images/blog/no-shows-voorkomen-dakdekker-2.jpg",
+    "/images/blog/offerte-opvolgen-dakdekker-meer-opdrachten.jpg": "/images/blog/offerte-opvolgen-dakdekker-meer-opdrachten-2.jpg",
+    "/images/blog/offerte-template-dakdekker-7-onderdelen.jpg": "/images/blog/offerte-template-dakdekker-7-onderdelen-2.jpg",
+    "/images/blog/onafhankelijke-dakinspectie-dakdekker-huizenkopers.jpg": "/images/blog/onafhankelijke-dakinspectie-dakdekker-huizenkopers-2.jpg",
+    "/images/blog/onderhoudscontract-automatiseren-dakdekker-whatsapp-flow.jpg": "/images/blog/onderhoudscontract-automatiseren-dakdekker-whatsapp-flow-2.jpg",
+    "/images/blog/onderhoudscontract-dakdekker-vaste-maandinkomsten.jpg": "/images/blog/onderhoudscontract-dakdekker-vaste-maandinkomsten-2.jpg",
+    "/images/blog/onderhoudscycli-per-adres-crm-dakdekker.jpg": "/images/blog/onderhoudscycli-per-adres-crm-dakdekker-2.jpg",
+    "/images/blog/personal-branding-dakdekker-lokaal-merk.jpg": "/images/blog/personal-branding-dakdekker-lokaal-merk-2.jpg",
+    "/images/blog/prijzen-communiceren-dakdekker.jpg": "/images/blog/prijzen-communiceren-dakdekker-2.jpg",
+    "/images/blog/review-hardware-dakdekker-nfc-qr-of-bordje.jpg": "/images/blog/review-hardware-dakdekker-nfc-qr-of-bordje-2.jpg",
+    "/images/blog/review-respons-automatiseren-ai-dakdekker.jpg": "/images/blog/review-respons-automatiseren-ai-dakdekker-2.jpg",
+    "/images/blog/review-strategie-dakdekker.jpg": "/images/blog/review-strategie-dakdekker-2.jpg",
+    "/images/blog/review-vragen-timing-dakdekker.jpg": "/images/blog/review-vragen-timing-dakdekker-2.jpg",
+    "/images/blog/reviews-hergebruiken-dakdekker-website-offerte-social.jpg": "/images/blog/reviews-hergebruiken-dakdekker-website-offerte-social-2.jpg",
+    "/images/blog/reviews-verzamelen-dakdekker.jpg": "/images/blog/reviews-verzamelen-dakdekker-2.jpg",
+    "/images/blog/reviews-vve-vastgoedbeheerder-dakdekker.jpg": "/images/blog/reviews-vve-vastgoedbeheerder-dakdekker-2.jpg",
+    "/images/blog/samenwerken-als-dakdekker-partners.png": "/images/blog/samenwerken-als-dakdekker-partners-2.png",
+    "/images/blog/schema-markup-dakdekker-spoeduren-werkgebied.jpg": "/images/blog/schema-markup-dakdekker-spoeduren-werkgebied-2.jpg",
+    "/images/blog/sedumdak-en-zonnedak-lead-niche-voor-dakdekkers.jpg": "/images/blog/sedumdak-en-zonnedak-lead-niche-voor-dakdekkers-2.jpg",
+    "/images/blog/seizoensgebonden-lead-opvolging-dakdekker.jpg": "/images/blog/seizoensgebonden-lead-opvolging-dakdekker-2.jpg",
+    "/images/blog/software-stack-dakdekker-7-categorieen.jpg": "/images/blog/software-stack-dakdekker-7-categorieen-2.jpg",
+    "/images/blog/spoedtarief-automatiseren-dakdekker-storm-oproepen.jpg": "/images/blog/spoedtarief-automatiseren-dakdekker-storm-oproepen-2.jpg",
+    "/images/blog/stadspaginas-dakdekker-zonder-duplicate-content.jpg": "/images/blog/stadspaginas-dakdekker-zonder-duplicate-content-2.jpg",
+    "/images/blog/stormschade-leads-opvolgen-dakdekker-5-minuten-automation-lead-opvolging.jpg": "/images/blog/stormschade-leads-opvolgen-dakdekker-5-minuten-automation-lead-opvolging-2.jpg",
+    "/images/blog/tiktok-dakdekkers-voor-na-videos.jpg": "/images/blog/tiktok-dakdekkers-voor-na-videos-2.jpg",
+    "/images/blog/verduurzamings-omzet-dakdekker-3-in-1-dakaanbod-bundeling-verduurzaming.jpg": "/images/blog/verduurzamings-omzet-dakdekker-3-in-1-dakaanbod-bundeling-verduurzaming-2.jpg",
+    "/images/blog/verzekeringswerk-binnenhalen-dakdekker-tussenpersonen.jpg": "/images/blog/verzekeringswerk-binnenhalen-dakdekker-tussenpersonen-2.jpg",
+    "/images/blog/voice-ai-hybride-call-center-dakdekker-stormpieken.jpg": "/images/blog/voice-ai-hybride-call-center-dakdekker-stormpieken-2.jpg",
+    "/images/blog/voice-ai-trainen-dakdekker-welke-data.jpg": "/images/blog/voice-ai-trainen-dakdekker-welke-data-2.jpg",
+    "/images/blog/voice-ai-vs-voicemail-dakdekker.jpg": "/images/blog/voice-ai-vs-voicemail-dakdekker-2.jpg",
+    "/images/blog/voor-na-fotos-dakdekker-website-conversie.jpg": "/images/blog/voor-na-fotos-dakdekker-website-conversie-2.jpg",
+    "/images/blog/vve-aanvraag-herkennen-chatbot-dakdekker.jpg": "/images/blog/vve-aanvraag-herkennen-chatbot-dakdekker-2.jpg",
+    "/images/blog/vve-pagina-dakdekker-website-dakinspectie.jpg": "/images/blog/vve-pagina-dakdekker-website-dakinspectie-2.jpg",
+    "/images/blog/weer-annulering-dakdekker-planning.jpg": "/images/blog/weer-annulering-dakdekker-planning-2.jpg",
+    "/images/blog/welkom-mailflow-dakdekker-herhaalwerk.jpg": "/images/blog/welkom-mailflow-dakdekker-herhaalwerk-2.jpg",
+    "/images/blog/werkbon-op-het-dak-tablet-garantie-rapport-dakdekker.jpg": "/images/blog/werkbon-op-het-dak-tablet-garantie-rapport-dakdekker-2.jpg",
+    "/images/blog/werken-bij-pagina-dakdekker-personeel-aantrekken.jpg": "/images/blog/werken-bij-pagina-dakdekker-personeel-aantrekken-2.jpg",
+    "/images/blog/werkspot-alternatief-dakdekker.jpg": "/images/blog/werkspot-alternatief-dakdekker-2.jpg",
+    "/images/blog/whatsapp-afspraakherinnering-dakdekker.jpg": "/images/blog/whatsapp-afspraakherinnering-dakdekker-2.jpg",
+    "/images/blog/whatsapp-chatbot-dakdekker-storm-lekkage.jpg": "/images/blog/whatsapp-chatbot-dakdekker-storm-lekkage-2.jpg",
+    "/images/blog/whatsapp-flow-doorverwijzingen-na-dakopdracht-dakdekker.jpg": "/images/blog/whatsapp-flow-doorverwijzingen-na-dakopdracht-dakdekker-2.jpg",
+    "/images/blog/workflow-dakdekker-meerdere-monteurs.jpg": "/images/blog/workflow-dakdekker-meerdere-monteurs-2.jpg",
+    "/images/blog/zzp-dakdekker-administratie-btw-boekhouden-2026.jpg": "/images/blog/zzp-dakdekker-administratie-btw-boekhouden-2026-2.jpg"
+};
+
 function getSupportImage(heroImage: string): string {
-    const lastDot = heroImage.lastIndexOf(".");
-    if (lastDot === -1) return heroImage + "-2";
-    return heroImage.substring(0, lastDot) + "-2" + heroImage.substring(lastDot);
+    return cardHovers[heroImage] || "";
 }
 
 export default function BlogGrid({ posts, clusters }: BlogGridProps) {
@@ -87,7 +198,7 @@ export default function BlogGrid({ posts, clusters }: BlogGridProps) {
                     >
                         <Link
                             href={`/blog/${post.slug}`}
-                            className="relative h-48 w-full overflow-hidden" data-card-layout={articleLayout(post.slug)?.cover}
+                            className="blog-card-img relative w-full overflow-hidden"
                         >
                             <Image
                                 src={post.image} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
@@ -96,8 +207,7 @@ export default function BlogGrid({ posts, clusters }: BlogGridProps) {
                                 fill
                                 className="object-cover transition-transform duration-300 group-hover:scale-105"
                             />
-                            {/* Supporting image: only for articles from 2026-04-15 onwards */}
-                            {post.date >= "2026-04-15" && (
+                            {getSupportImage(post.image) && (
                                 <img
                                     src={getSupportImage(post.image)}
                                     alt={post.title}
