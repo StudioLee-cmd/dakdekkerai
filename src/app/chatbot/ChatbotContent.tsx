@@ -43,7 +43,7 @@ const features = [
   {
     icon: BsPeople,
     title: "Lead kwalificatie",
-    desc: `De chatbot stelt slimme vragen en filtert serieuze klanten van vrijblijvende vragen.`,
+    desc: `De chatbot stelt slimme vragen en filtert serieuze klanten van vrijblijvende vragen. Bij een offerteaanvraag kun je bijvoorbeeld naar de geschatte dakoppervlakte vragen: kleiner dan 20 m², 20 tot 50 m², 50 tot 100 m², groter dan 100 m² of ‘Ik weet het niet’.`,
   },
   {
     icon: BsCalendar3,
@@ -164,7 +164,7 @@ export default function ChatbotContent() {
           <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-2xl">
             <Image
               src="/images/services/chatbot-hero.jpg" aria-describedby="ai-beeld-chatbot-hero"
-              alt="AI chatbot voor dakdekkers: homeowner stelt vraag via chat"
+              alt="AI chatbot voor dakdekkers: een vraag via de chat"
               fill
               priority
               className="object-cover"
@@ -279,7 +279,7 @@ export default function ChatbotContent() {
               <AiLabel id="ai-beeld-chatbot-workflow" />
             </div>
             <p className="text-center text-sm text-foreground-accent mt-3 max-w-2xl mx-auto">
-              Een homeowner stelt `'`s avonds een vraag: chatbot vangt op, jij krijgt direct notificatie.
+              Een klant stelt &apos;s avonds een vraag. De chatbot vangt de vraag op en stuurt jou een melding.
             </p>
           </motion.div>
 
@@ -323,9 +323,7 @@ export default function ChatbotContent() {
             <p>
               In de {nicheSingular}sbranche draait alles om snelheid en vertrouwen. Een
               klant die via Google op jouw website landt, verwacht direct
-              antwoord. Niet morgen, niet over een uur, maar nu. Uit onderzoek
-              blijkt dat 78% van de leads kiest voor het bedrijf dat als
-              eerste reageert. Met een AI chatbot ben jij dat bedrijf, altijd.
+              antwoord. Niet morgen, niet over een uur, maar nu. Met een AI-chatbot reageer je altijd als eerste. De chatbot geeft je bezoeker direct antwoord namens je bedrijf.
             </p>
             <p>
               Daarnaast bespaar je als ondernemer enorm veel tijd. Geen
